@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  googleSub String   @unique @map("google_sub")
+  email     String   @unique
+  name      String?
+  picture   String?
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  latestLocation LatestLocation?
+  locationHistory LocationHistory[]
+
+  @@map("users")
+}
+
+model Session {
+  sid       String   @id
+  data      Json
+  expiresAt DateTime @map("expires_at")
+
+  @@map("sessions")
+}
+
+model LatestLocation {
+  userId    Int      @id @map("user_id")
+  latitude  Float
+  longitude Float
+  accuracy  Float?
+  heading   Float?
+  speed     Float?
+  eventId   String   @unique @map("event_id")
+  updatedAt DateTime @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("latest_locations")
+}
+
+model LocationHistory {
+  id        Int      @id @default(autoincrement())
+  eventId   String   @unique @map("event_id")
+  userId    Int      @map("user_id")
+  latitude  Float
+  longitude Float
+  accuracy  Float?
+  heading   Float?
+  speed     Float?
+  createdAt DateTime @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+  @@map("location_history")
+}

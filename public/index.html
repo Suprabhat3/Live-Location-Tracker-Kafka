@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Live Location Tracker</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="sidebar">
+        <p class="eyebrow">Kafka powered movement stream</p>
+        <h1>Live Location Tracker</h1>
+        <p class="lede">Share your browser location and watch authenticated users move on the map in real time.</p>
+
+        <div class="auth-card">
+          <img id="avatar" class="avatar hidden" alt="User avatar" />
+          <div>
+            <strong id="authName">Checking session...</strong>
+            <p id="authDetail">Login is required to share location.</p>
+          </div>
+          <a id="loginLink" class="button" href="/auth/google">Login with Google</a>
+          <button id="logoutButton" class="button quiet hidden" type="button">Logout</button>
+        </div>
+
+        <div class="controls">
+          <button id="shareButton" type="button">Start Sharing</button>
+          <button id="stopButton" class="quiet" type="button" disabled>Stop Sharing</button>
+        </div>
+
+        <div class="status-grid">
+          <article><span id="socketStatus">Connecting</span><small>Socket</small></article>
+          <article><span id="presenceCount">0</span><small>Online users</small></article>
+          <article><span id="permissionStatus">Unknown</span><small>Permission</small></article>
+        </div>
+
+        <div class="users-panel">
+          <h2>Visible Users</h2>
+          <ul id="userList"></ul>
+        </div>
+      </section>
+
+      <section class="map-panel">
+        <div id="map"></div>
+        <p id="toast" class="toast hidden"></p>
+      </section>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
