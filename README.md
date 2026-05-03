@@ -263,13 +263,7 @@ Why Kafka is useful here:
 - More processors can be added later without changing the socket server.
 
 ## Demo Video Link
-
-Add the demo link before publishing:
-
-```text
-Coming soon
-```
-
+[![Demo video](https://img.youtube.com/vi/jo0gvvnwNyE/0.jpg)](https://www.youtube.com/watch?v=jo0gvvnwNyE&feature=youtu.be)
 The demo should show:
 
 - Login with Google
